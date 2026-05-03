@@ -1,0 +1,39 @@
+DirectoryIndex index.php index.html index.htm index2.html
+
+# Enable Rewrite Engine
+RewriteEngine On
+
+# 1️⃣ Force HTTPS and remove WWW
+# This covers http://www, https://www, and http:// (non-www)
+#RewriteCond %{HTTP_HOST} ^www\.fuse\.wuaze\.com [NC,OR]
+#RewriteCond %{HTTP:X-Forwarded-Proto} !https
+#RewriteRule ^(.*)$ https://fuse.wuaze.com/$1 [R=301,L]
+
+# 2️⃣ Hide .php extension (internal rewrite)
+# Allows you to use fuse.wuaze.com/about instead of /about.php
+#RewriteCond %{REQUEST_FILENAME} !-d
+#RewriteCond %{REQUEST_FILENAME}\.php -f
+#RewriteRule ^(.*)$ $1.php [L]
+
+# 3️⃣ Redirect old .php URLs to clean URLs
+# If a user types /contact.php, they get sent to /contact
+#RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.+)\.php[\s?] [NC]
+#RewriteRule ^ %1 [R=301,L]
+#​DirectoryIndex index.php index.html index.htm index2.html
+
+# Enable Rewrite Engine
+RewriteEngine On
+
+# 1️⃣ Redirect www + HTTP to HTTPS non-www
+RewriteCond %{HTTP_HOST} ^www\.fuse\.wuaze\.com [NC,OR]
+RewriteCond %{SERVER_PORT} 80
+RewriteRule ^(.*)$ https://fuse.wuaze.com/$1 [R=301,L]
+
+# 2️⃣ Hide .php extension (internal rewrite)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Optional: redirect old .php URLs to clean URL
+RewriteCond %{THE_REQUEST} "^[A-Z]{3,}\s([^.]+)\.php\s"
+RewriteRule ^ %1 [R=301,L]

@@ -15,8 +15,8 @@ function sendOTP($email, $otp) {
         $mail->SMTPAuth   = true;
 
         // CHANGE THESE ↓↓↓
-        $mail->Username   = 'ajmalmohamed5307@gmail.com';
-        $mail->Password   = 'mefiiwogcjigxteo'; // Gmail App Password
+        $mail->Username   = "------gmail.com';
+        $mail->Password   = '-------'; // Gmail App Password
 
         $mail->SMTPSecure = 'tls';
         $mail->Port       = 587;
